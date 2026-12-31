@@ -17,8 +17,12 @@ People connect apps to their work email all the time and forget about them. Some
 Use the same PowerShell window you installed the module in. PowerShell 5.1 and 7 keep their modules in different places, so one can't see what you installed in the other.
 
 ```powershell
+Set-ExecutionPolicy -Scope Process RemoteSigned
+Unblock-File .\Get-EmailApps.ps1
 .\Get-EmailApps.ps1
 ```
+
+The first two lines tell Windows it's fine to run this one. The first only lasts until you close the window.
 
 Leave out Microsoft's own apps and save a copy you can open in Excel:
 
